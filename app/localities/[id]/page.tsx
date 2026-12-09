@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { PropertyCard } from "@/components/property-card";
 import { GUIDE, LOCALITIES } from "@/lib/data";
 import { byRelevance, homesIn } from "@/lib/format";
+import { GUIDE_ICON, MiniIcon } from "@/components/highlight-icons";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return LOCALITIES.map((l) => ({ id: l.id })); }
@@ -29,8 +30,11 @@ export default async function LocalityPage({ params }: PageProps<"/localities/[i
       <p className="mt-4 max-w-[70ch] text-lg leading-relaxed">{l.about}</p>
       <h2 className="mt-10 text-3xl">Explore the neighbourhood</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {(GUIDE[l.id] ?? []).map(([, title, items]) => (
-          <div key={title} className="rounded-3xl border bg-card p-5"><h3 className="font-sans text-base font-semibold">{title}</h3><ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">{items.map((i) => <li key={i}>{i}</li>)}</ul></div>
+        {(GUIDE[l.id] ?? []).map(([key, title, items]) => (
+          <div key={title} className="rounded-3xl border bg-card p-5">
+            <h3 className="flex items-center gap-3 font-sans text-base font-semibold"><MiniIcon icon={GUIDE_ICON[key] ?? MapPin} />{title}</h3>
+            <ul className="mt-3 grid gap-1.5 text-sm text-muted-foreground">{items.map((i) => <li key={i} className="flex gap-2"><span aria-hidden className="mt-[.55em] size-1 shrink-0 rounded-full bg-brand/60" />{i}</li>)}</ul>
+          </div>
         ))}
       </div>
       <h2 className="mt-10 text-3xl">Homes in {l.name}</h2>

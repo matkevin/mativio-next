@@ -3,9 +3,10 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { AvailableCard } from "@/components/available-card";
 import { ListingCarousel } from "@/components/listing-carousel";
 import { PropertyCard } from "@/components/property-card";
-import { HOMES, LOCALITIES } from "@/lib/data";
+import { GUIDE, HOMES, LOCALITIES } from "@/lib/data";
 import { byRelevance } from "@/lib/format";
 import { Photo } from "@/components/photo";
+import { NearbyIcons } from "@/components/highlight-icons";
 
 export default function HomePage() {
   const now = HOMES.filter((h) => h.status === "now").sort(byRelevance);
@@ -61,6 +62,7 @@ export default function HomePage() {
               <span className="grid size-11 place-items-center rounded-full bg-brand/10 text-brand"><MapPin className="size-5" /></span>
               <h3 className="text-[28px]">{l.name}</h3>
               <p className="text-muted-foreground">{l.fact}</p>
+              <NearbyIcons sections={GUIDE[l.id] ?? []} className="pt-1" />
               <span className="mt-auto inline-flex items-center gap-2 pt-1 text-sm font-medium text-brand">Explore {l.name} <ArrowRight className="size-4" /></span>
             </Link>
           ))}
