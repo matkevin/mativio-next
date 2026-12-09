@@ -29,7 +29,7 @@ Rebuild of the Manek website (currently static HTML/CSS/JS in `matkevin/mativio-
 | 15 | Property hero gallery slider | [Thumbnail image viewer](https://21st.dev/@ibrandify/components/thumbnail-image-viewer) · 37501 | ibrandify · 16 installs | `carousel` | Build on `carousel`; 37501 later if needed |
 | 16 | Property tabs (Overview, Photos, 360°, Video, Neighbourhood) | — | — | `tabs` | Free shadcn |
 | 17 | Key facts row (size, bathrooms, parking, owner rental) | [Stats Card](https://21st.dev/@ravikatiyar162/components/stats-card-1) · 8321 | individual · 41 installs | — | Build (simple) |
-| 18 | Request a viewing: preferred day + time | [Time Slot Picker](https://21st.dev/@klyv-ui/components/time-slot-picker) · 43217 | klyv-ui · 17 installs | — | Download (day 2); the current site's picker is adapted from it |
+| 18 | Request a viewing: preferred day + time | [Time Slot Picker](https://21st.dev/@klyv-ui/components/time-slot-picker) · 43217 | klyv-ui · 17 installs | — | **Built** (Dec 9) from the live site's port of it, no download needed: `components/time-slot-picker.tsx` |
 | 19 | Phone with country code | [Phone Input](https://21st.dev/@preetsuthar17/components/phone-input) · 5193 (alt: [hirael](https://21st.dev/@mohammadshehadeh/components/phone-input) · 26886) | HextaUI · 62 installs | `select` + `input` | Download (day 4); keep India 10-digit rules |
 | 20 | Forms (labels, inline errors, review step) | — | — | `form` (react-hook-form + zod), `radio-group`, `textarea` | Free shadcn |
 | 21 | Empty states (no available homes, no matches) | [Empty State](https://21st.dev/@serafimcloud/components/empty-state) · 1435 | individual · 844 installs | — | Download (day 6) |
