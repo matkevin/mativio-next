@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { LOCALITIES } from "@/lib/data";
+import { GUIDE, LOCALITIES } from "@/lib/data";
+import { NearbyIcons } from "@/components/highlight-icons";
 
 export const metadata: Metadata = { title: "Localities", description: "Devasandra near New BEL Road, Coffee Board Layout and Kempapura in Hebbal, North Bengaluru." };
 
@@ -17,6 +18,7 @@ export default function Localities() {
             <h2 className="text-[28px]">{l.name}</h2>
             <p className="text-muted-foreground">{l.tagline}</p>
             <p className="text-sm">{l.fact}</p>
+            <NearbyIcons sections={GUIDE[l.id] ?? []} />
             <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-brand">Explore {l.name} <ArrowRight className="size-4" /></span>
           </Link>
         ))}

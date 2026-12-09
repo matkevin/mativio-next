@@ -33,7 +33,7 @@ export function SiteHeader() {
     <header className={cn("sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500", folded && "bg-background/85 shadow-[0_1px_0_var(--border)] backdrop-blur-md")}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-[clamp(16px,4vw,80px)] lg:h-[84px]">
-        <Link href="/" aria-label="Mativio home" className="flex items-center">
+        <Link href="/" aria-label="Manek home" className="flex items-center">
           <Wordmark folded={folded} />
           <span aria-hidden className={cn("ml-5 hidden border-l border-brand pl-5 text-xs tracking-[.3em] text-brand transition-opacity duration-500 min-[1366px]:inline", folded && "opacity-0")}>LAND · LIVING · LEGACY</span>
         </Link>

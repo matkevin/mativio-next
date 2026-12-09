@@ -6,6 +6,7 @@ import { PhotoGallery } from "@/components/photo-gallery";
 import { StatusBadge } from "@/components/status-badge";
 import { HOMES, SITE } from "@/lib/data";
 import { localityOf, photoName, photosOf, photoUrl, primaryAction, rentText, statusLabel, tbc } from "@/lib/format";
+import { MiniIcon, amenityIcon } from "@/components/highlight-icons";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return HOMES.map((h) => ({ id: h.id })); }
@@ -28,7 +29,7 @@ export default async function HomeDetail({ params }: PageProps<"/homes/[id]">) {
   const photos = photosOf(h);
   const jsonld = {
     "@context": "https://schema.org", "@type": "RealEstateListing", name: h.title, url: `${SITE}/homes/${h.id}/`, description: h.about,
-    image: photos.map((p) => SITE + p.src),
+    image: photos.map((p) => p.src),
     offers: { "@type": "Offer", priceCurrency: "INR", ...(h.rent != null ? { price: h.rent, priceSpecification: { "@type": "UnitPriceSpecification", price: h.rent, priceCurrency: "INR", unitCode: "MON" } } : {}),
       availability: { now: "https://schema.org/InStock", soon: "https://schema.org/PreOrder", reno: "https://schema.org/PreOrder", build: "https://schema.org/PreOrder", let: "https://schema.org/OutOfStock" }[h.status] },
     mainEntity: { "@type": h.type === "Hostel" ? "Accommodation" : "Apartment", name: h.title, address: { "@type": "PostalAddress", streetAddress: h.addr || h.area, addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" }, amenityFeature: h.amen.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })) },
@@ -64,7 +65,14 @@ export default async function HomeDetail({ params }: PageProps<"/homes/[id]">) {
               <div key={k} className="contents"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v}</dd></div>
             ))}
           </dl>
-          {h.amen.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">{h.amen.map((a) => <li key={a} className="rounded-full border px-3 py-1 text-xs">{a}</li>)}</ul>}
+          {h.amen.length > 0 && (
+            <>
+              <h3 className="mt-6 font-sans text-sm font-semibold">Highlights</h3>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5">
+                {h.amen.map((a) => <li key={a} className="flex items-center gap-2.5 text-sm"><MiniIcon icon={amenityIcon(a)} size="sm" />{a}</li>)}
+              </ul>
+            </>
+          )}
           <div className="mt-6 grid gap-2">
             <Link href={action.href} className="btn-gold inline-flex h-12 items-center justify-center rounded-full font-medium">{action.label}</Link>
             {h.map && <a href={h.map} target="_blank" rel="noopener" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-brand font-medium">Open in Google Maps <ExternalLink className="size-4" /></a>}

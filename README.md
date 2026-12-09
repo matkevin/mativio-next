@@ -1,4 +1,4 @@
-# Mativio — Next.js rebuild (preview)
+# Manek — Next.js rebuild (preview)
 
 A separate rebuild of [mativio-website](https://github.com/matkevin/mativio-website), the family-owned homes-for-rent site in North Bengaluru, in **Next.js 16, Tailwind CSS 4 and shadcn/ui**, with components mapped from **21st.dev**. The live site is unaffected.
 

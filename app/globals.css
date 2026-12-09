@@ -52,7 +52,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ===== Mativio theme (same values as the live site) =====
+/* ===== Manek theme (same values as the live site) =====
    Light: ivory page, white cards, navy ink, gold buttons. Dark: navy page, slate cards, ivory ink, gold buttons.
    --primary = gold button fill; --secondary = navy button; --brand = accent text/links/focus (AA on --background). */
 :root {
