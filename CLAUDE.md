@@ -2,7 +2,7 @@
 
 A **separate rebuild** of the family's homes-for-rent website, branded **Manek** here (the live site is still branded Mativio), (family-owned homes for rent in North Bengaluru) in **Next.js 16 + Tailwind CSS 4 + shadcn/ui (base-nova, Base UI)**, using 21st.dev components where they fit. The live site stays in `matkevin/mativio-website` (static HTML on Netlify) and is **not** touched from here.
 
-Read `AGENTS.md` (Next.js 16 has breaking changes; its docs are in `node_modules/next/dist/docs/`), then `docs/21st-component-map.md`.
+The blueprint for both sites (PRD, design system, architecture, database, security, code style, testing) is in `docs/blueprint/`; the same files live in `mativio-website`, so update both. Read `AGENTS.md` (Next.js 16 has breaking changes; its docs are in `node_modules/next/dist/docs/`), then `docs/21st-component-map.md`.
 
 ## Rules (carried over from the live site)
 
