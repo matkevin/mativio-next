@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MapPin } from "lucide-react";
+import { ArrowLeft, Bell, MapPin } from "lucide-react";
 import { PropertyCard } from "@/components/property-card";
 import { GUIDE, LOCALITIES } from "@/lib/data";
 import { byRelevance, homesIn } from "@/lib/format";
@@ -39,6 +39,7 @@ export default async function LocalityPage({ params }: PageProps<"/localities/[i
       </div>
       <h2 className="mt-10 text-3xl">Homes in {l.name}</h2>
       <div className="mt-4 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">{homes.map((h) => <PropertyCard key={h.id} home={h} />)}</div>
+      <Link href={`/properties/?alert=${encodeURIComponent(l.name)}#alerts`} className="mt-6 inline-flex h-12 items-center gap-2 rounded-full border border-brand px-6 font-medium"><Bell className="size-4" />Get alerts for {l.name}</Link>
     </article>
   );
 }

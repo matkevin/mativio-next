@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AlertForm, AlertFormFromUrl } from "@/components/alert-form";
 import { PropertyCard } from "@/components/property-card";
 import { HOMES } from "@/lib/data";
 import { byRelevance } from "@/lib/format";
@@ -15,6 +17,7 @@ export default function PropertiesPage() {
       <div className="mt-8 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {homes.map((h) => <PropertyCard key={h.id} home={h} />)}
       </div>
+      <Suspense fallback={<AlertForm />}><AlertFormFromUrl /></Suspense>
     </section>
   );
 }

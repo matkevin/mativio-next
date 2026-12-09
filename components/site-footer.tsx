@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONTACT } from "@/lib/data";
 import { Wordmark } from "@/components/wordmark";
+import { PRIVACY_URL } from "@/lib/data";
 
 export function SiteFooter() {
   return (
@@ -14,7 +15,7 @@ export function SiteFooter() {
           <Link href="/properties" className="py-2 hover:text-gold">Properties</Link>
           <Link href="/localities" className="py-2 hover:text-gold">Localities</Link>
           <Link href="/request" className="py-2 hover:text-gold">Request a viewing</Link>
-          <a href="https://mativio-website.netlify.app/#privacy" className="py-2 hover:text-gold">Privacy</a>
+          <a href={PRIVACY_URL} className="py-2 hover:text-gold">Privacy</a>
           <a href="https://mativio-website.netlify.app/#terms" className="py-2 hover:text-gold">Terms</a>
         </nav>
         <p className="text-sm text-ivory/80">
