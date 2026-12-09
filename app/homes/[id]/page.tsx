@@ -7,6 +7,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { HOMES, SITE } from "@/lib/data";
 import { localityOf, photoName, photosOf, photoUrl, primaryAction, rentText, statusLabel, tbc } from "@/lib/format";
 import { MiniIcon, amenityIcon } from "@/components/highlight-icons";
+import { NotifyForm } from "@/components/notify-form";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return HOMES.map((h) => ({ id: h.id })); }
@@ -56,6 +57,7 @@ export default async function HomeDetail({ params }: PageProps<"/homes/[id]">) {
         <div>
           <h2 className="text-3xl">About this home</h2>
           <p className="mt-3 leading-relaxed">{h.about}</p>
+          {h.status !== "now" && <div className="mt-8"><NotifyForm home={h} /></div>}
           <h2 className="mt-8 text-3xl">Photos</h2>
           <div className="mt-4"><PhotoGallery photos={photos} /></div>
         </div>

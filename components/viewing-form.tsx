@@ -7,13 +7,12 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, CalendarDays, Check, Home as HomeIcon, Lock, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { TimeSlotPicker, type Slot } from "@/components/time-slot-picker";
-import { CONTACT, HOMES, type Home } from "@/lib/data";
+import { CONTACT, HOMES, PRIVACY_URL, type Home } from "@/lib/data";
 import { COUNTRY_CODES, isEmail, newRef, phoneOf, sendEnquiry, shortDate, t12 } from "@/lib/enquiry";
 import { rentText } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const OPEN = HOMES.filter((h) => h.status === "now" || h.status === "soon");
-const PRIVACY = "https://mativio-website.netlify.app/#privacy";
 const field = "w-full rounded-xl border border-input bg-card px-3.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 aria-invalid:border-destructive";
 type Kind = "Request a viewing" | "Ask a question";
 type Mode = "In person" | "Video call";
@@ -161,7 +160,7 @@ export function ViewingForm() {
             </button>
             <button type="button" onClick={() => setStep("form")} disabled={sending} className="inline-flex h-12 items-center justify-center rounded-full border border-brand px-8 font-medium">Edit</button>
           </div>
-          <p className="mt-4 text-xs text-muted-foreground">By sending, you agree we may use these details to reply to you, as set out in our <a href={PRIVACY} className="underline">Privacy Policy</a>.</p>
+          <p className="mt-4 text-xs text-muted-foreground">By sending, you agree we may use these details to reply to you, as set out in our <a href={PRIVACY_URL} className="underline">Privacy Policy</a>.</p>
         </div>
       </div>
     );

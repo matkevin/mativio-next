@@ -580,4 +580,6 @@ export const SUPABASE = {
   "key": "sb_publishable_s9ilTrx3yBfmuI_OjVe-mg_5g2WZXPm"
 };
 
+/** Privacy policy and terms live on the current site until this one replaces it. */
+export const PRIVACY_URL = "https://mativio-website.netlify.app/#privacy";
 export const SITE = "https://manek-next.netlify.app";
