@@ -1,16 +1,16 @@
-# Mativio × 21st.dev — component map
+# Manek × 21st.dev — component map
 
-Rebuild of the Mativio website (currently static HTML/CSS/JS in `matkevin/mativio-website`) as a separate **Next.js + Tailwind + shadcn/ui** project, using 21st.dev components where they fit. Mapped on 8 Dec 2026.
+Rebuild of the Manek website (currently static HTML/CSS/JS in `matkevin/mativio-website`) as a separate **Next.js + Tailwind + shadcn/ui** project, using 21st.dev components where they fit. Mapped on 8 Dec 2026.
 
 **Ground rules**
-- **Keep the brand.** MK mark, Cormorant Garamond headings, DM Sans body, ivory/navy/gold palette, light and dark themes, humanised copy, "Request a viewing". 21st.dev gives structure and behaviour; **Mativio's tokens replace each component's colours and fonts** (21st has no matching theme).
+- **Keep the brand.** MK mark, Cormorant Garamond headings, DM Sans body, ivory/navy/gold palette, light and dark themes, humanised copy, "Request a viewing". 21st.dev gives structure and behaviour; **Manek's tokens replace each component's colours and fonts** (21st has no matching theme).
 - **Keep the standards.** WCAG 2.2 AA, reduced motion, no invented property facts, "Representative image" labels, Supabase insert-only enquiries.
 - **Quota.** 21st.dev free tier allows **2 code downloads a day** (searching is free). **Official shadcn/ui components install free** with `npx shadcn@latest add <name>` and don't use the quota, so they're preferred wherever they do the job.
 - **Credit.** Every adapted component keeps a header comment with its 21st.dev URL.
 
 ## Map
 
-| # | Mativio part | 21st.dev pick (link · id) | Source · usage | Free shadcn base | Plan |
+| # | Manek part | 21st.dev pick (link · id) | Source · usage | Free shadcn base | Plan |
 |---|---|---|---|---|---|
 | 1 | Header: wordmark that folds on scroll, nav, light/dark switch, "Request a viewing" | [Navbar with Theme Toggle](https://21st.dev/@shadcnui-blocks/components/navbar-02) · 28290 | shadcnui-blocks · 19 installs | `navigation-menu`, `button` | Download (day 2); add the M + ATIVIO fold and tagline in-house |
 | 2 | Theme switch (sun/moon pill) | [Theme Toggle](https://21st.dev/@campsite/components/theme-toggle) · 554 | Campsite · 99 installs | `next-themes` + `toggle-group` | Build on the free base; 554 for motion reference |

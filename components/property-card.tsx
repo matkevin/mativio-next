@@ -1,12 +1,13 @@
 // Adapted from 21st.dev "Property Preview Card" (shadcnspace) — https://21st.dev/@shadcnspace/components/card-02 (id 28203).
-// Mativio changes: real listing data, status badge + furnishing, ₹ rent / "Price on request", Bathrooms·Parking·Owner rental facts,
+// Manek changes: real listing data, status badge + furnishing, ₹ rent / "Price on request", Bathrooms·Parking·Owner rental facts,
 // status-based action, softer hover (4% zoom, no darkening), equal-height cards, whole-photo mode for renders (PHOTO_WHOLE).
 import Link from "next/link";
 import { Bath, Car, KeyRound, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/status-badge";
 import { PHOTO_WHOLE, type Home } from "@/lib/data";
-import { photoUrl, primaryAction, tbc } from "@/lib/format";
+import { primaryAction, tbc } from "@/lib/format";
+import { Photo } from "@/components/photo";
 import { cn } from "@/lib/utils";
 
 export function PropertyCard({ home, compact = false }: { home: Home; compact?: boolean }) {
@@ -16,10 +17,8 @@ export function PropertyCard({ home, compact = false }: { home: Home; compact?: 
   return (
     <Card className="group relative flex h-full flex-col gap-0 overflow-hidden rounded-3xl border bg-card py-0 shadow-[0_14px_34px_rgba(93,70,35,.10)] transition-transform duration-300 hover:-translate-y-1">
       <Link href={`/homes/${home.id}`} aria-label={home.title} className={cn("relative block overflow-hidden", compact ? "aspect-[16/9]" : "aspect-[16/10]", whole && "bg-muted")}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photoUrl(light)} alt={home.title} loading="lazy" className={cn("h-full w-full transition-transform duration-500 group-hover:scale-[1.04] dark:hidden", whole ? "object-contain" : "object-cover")} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photoUrl(dark)} alt="" loading="lazy" className={cn("hidden h-full w-full transition-transform duration-500 group-hover:scale-[1.04] dark:block", whole ? "object-contain" : "object-cover")} />
+        <Photo name={light} alt={home.title} loading="lazy" className={cn("h-full w-full transition-transform duration-500 group-hover:scale-[1.04] dark:hidden", whole ? "object-contain" : "object-cover")} />
+        <Photo name={dark} alt="" loading="lazy" className={cn("hidden h-full w-full transition-transform duration-500 group-hover:scale-[1.04] dark:block", whole ? "object-contain" : "object-cover")} />
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">

@@ -18,7 +18,7 @@ export function SiteFooter() {
           <a href="https://mativio-website.netlify.app/#terms" className="py-2 hover:text-gold">Terms</a>
         </nav>
         <p className="text-sm text-ivory/80">
-          {CONTACT.phone || CONTACT.email ? [CONTACT.phone, CONTACT.email].filter(Boolean).join(" · ") : "Phone and email to be added"}<br />© {new Date().getFullYear()} Mativio · {CONTACT.address || "Bengaluru"}
+          {CONTACT.phone || CONTACT.email ? [CONTACT.phone, CONTACT.email].filter(Boolean).join(" · ") : "Phone and email to be added"}<br />© {new Date().getFullYear()} Manek · {CONTACT.address || "Bengaluru"}
         </p>
       </div>
     </footer>

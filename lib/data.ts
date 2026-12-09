@@ -572,9 +572,12 @@ export const PHOTO_WHOLE: string[] = [
 export const PHOTO_CONFIRMED: string[] = [];
 
 /** Supabase project (Mumbai). The publishable key is public by design; never put the secret/service_role key here. */
+/** Photos live in Supabase Storage (public bucket "site-assets", Mumbai) so they can be replaced without a site deploy.
+ *  public/assets/photos keeps identical copies as the fallback if Supabase is unreachable. */
+export const ASSETS = "https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets";
 export const SUPABASE = {
   "url": "https://ctzlfdfshdbhkydmwuss.supabase.co",
   "key": "sb_publishable_s9ilTrx3yBfmuI_OjVe-mg_5g2WZXPm"
 };
 
-export const SITE = "https://mativio-website.netlify.app";
+export const SITE = "https://manek-next.netlify.app";

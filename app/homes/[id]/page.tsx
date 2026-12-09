@@ -28,7 +28,7 @@ export default async function HomeDetail({ params }: PageProps<"/homes/[id]">) {
   const photos = photosOf(h);
   const jsonld = {
     "@context": "https://schema.org", "@type": "RealEstateListing", name: h.title, url: `${SITE}/homes/${h.id}/`, description: h.about,
-    image: photos.map((p) => SITE + p.src),
+    image: photos.map((p) => p.src),
     offers: { "@type": "Offer", priceCurrency: "INR", ...(h.rent != null ? { price: h.rent, priceSpecification: { "@type": "UnitPriceSpecification", price: h.rent, priceCurrency: "INR", unitCode: "MON" } } : {}),
       availability: { now: "https://schema.org/InStock", soon: "https://schema.org/PreOrder", reno: "https://schema.org/PreOrder", build: "https://schema.org/PreOrder", let: "https://schema.org/OutOfStock" }[h.status] },
     mainEntity: { "@type": h.type === "Hostel" ? "Accommodation" : "Apartment", name: h.title, address: { "@type": "PostalAddress", streetAddress: h.addr || h.area, addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" }, amenityFeature: h.amen.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })) },

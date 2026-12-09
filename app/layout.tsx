@@ -12,7 +12,7 @@ const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"], display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Mativio — Homes for rent in North Bengaluru", template: "%s · Mativio" },
+  title: { default: "Manek — Homes for rent in North Bengaluru", template: "%s · Manek" },
   description: "We’re a Bengaluru family renting out homes we own in Devasandra, Coffee Board Layout and Kempapura, Hebbal. See what’s available and arrange a viewing directly with us.",
   icons: { icon: "/assets/logo.png" },
   // TEST MODE: keep out of search engines until launch.

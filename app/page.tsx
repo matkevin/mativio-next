@@ -5,6 +5,7 @@ import { ListingCarousel } from "@/components/listing-carousel";
 import { PropertyCard } from "@/components/property-card";
 import { HOMES, LOCALITIES } from "@/lib/data";
 import { byRelevance } from "@/lib/format";
+import { Photo } from "@/components/photo";
 
 export default function HomePage() {
   const now = HOMES.filter((h) => h.status === "now").sort(byRelevance);
@@ -22,8 +23,7 @@ export default function HomePage() {
           </div>
         </div>
         <figure className="relative -mx-[clamp(16px,4vw,80px)] md:mx-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees" className="aspect-[5/4] w-full object-cover [mask-image:linear-gradient(180deg,transparent,#000_8%,#000_92%,transparent)] md:aspect-[4/3] md:rounded-[28px] md:[mask-image:none]" style={{ objectPosition: "center 62%" }} />
+          <Photo name="hero_light" priority alt="Representative image of a residential building among trees" className="aspect-[5/4] w-full object-cover [mask-image:linear-gradient(180deg,transparent,#000_8%,#000_92%,transparent)] md:aspect-[4/3] md:rounded-[28px] md:[mask-image:none]" style={{ objectPosition: "center 62%" }} />
           <figcaption className="absolute bottom-4 right-4 rounded-full border bg-card/90 px-3 py-1 text-xs shadow">Representative image · real photos coming soon</figcaption>
         </figure>
       </section>
@@ -75,8 +75,7 @@ export default function HomePage() {
           <p className="mt-4 max-w-[52ch] leading-relaxed">We own the properties listed here and look after them ourselves. When you ask about a home or request a viewing, you’ll speak directly with our family.</p>
         </div>
         <figure className="relative overflow-hidden rounded-[28px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/photos/story_l.jpg" alt="Representative image of a residential building" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+          <Photo name="story_l" alt="Representative image of a residential building" loading="lazy" className="aspect-[4/3] w-full object-cover" />
           <figcaption className="absolute bottom-4 right-4 rounded-full border bg-card/90 px-3 py-1 text-xs shadow">Representative image</figcaption>
         </figure>
       </section>

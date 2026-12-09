@@ -1,14 +1,16 @@
 "use client";
 // Adapted from 21st.dev "Gallery Grid with Lightbox" (UI TripleD) —
 // https://21st.dev/@moumensoliman/components/gallery-grid-block-shadcnui (id 10596).
-// Mativio changes: listing photos and categories; lightbox rebuilt on shadcn Dialog (Esc closes, focus trapped and
+// Manek changes: listing photos and categories; lightbox rebuilt on shadcn Dialog (Esc closes, focus trapped and
 // returned), arrow keys, captions, "Representative image" note, whole-photo mode, reduced motion.
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PHOTO_CONFIRMED, PHOTO_WHOLE } from "@/lib/data";
+import { photoLocal, photoUrl } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Photo } from "@/components/photo";
 
 export type GalleryPhoto = { name: string; src: string; title: string; category: string };
 
@@ -38,8 +40,7 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
             <motion.li key={p.src} layout={!reduce} initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? undefined : { opacity: 0, scale: 0.94 }} transition={{ duration: 0.25, delay: reduce ? 0 : i * 0.04 }}>
               <button type="button" onClick={() => setOpen(photos.indexOf(p))} aria-label={`Open ${p.title}`} aria-haspopup="dialog"
                 className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-muted text-left">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.title} loading="lazy" className={cn("h-full w-full transition-transform duration-500 group-hover:scale-[1.05]", PHOTO_WHOLE.includes(p.name) ? "object-contain" : "object-cover")} />
+                <Photo name={p.name} alt={p.title} loading="lazy" className={cn("h-full w-full transition-transform duration-500 group-hover:scale-[1.05]", PHOTO_WHOLE.includes(p.name) ? "object-contain" : "object-cover")} />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent p-3 text-white">
                   <span><b className="block text-sm">{p.title}</b><span className="text-xs opacity-90">{p.category}</span></span>
                   <ZoomIn className="size-5 opacity-80" />
@@ -58,7 +59,8 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
             <>
               <div className="relative overflow-hidden rounded-xl bg-muted">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.img key={cur.src} src={cur.src} alt={cur.title} className="max-h-[74vh] w-full object-contain"
+                  <motion.img key={cur.src} src={photoUrl(cur.name, "webp")} alt={cur.title}
+                    onError={(e) => { const i = e.currentTarget; if (!i.src.endsWith(".jpg")) i.src = photoLocal(cur.name); }} className="max-h-[74vh] w-full object-contain"
                     initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.2 }} />
                 </AnimatePresence>
                 {photos.length > 1 && (

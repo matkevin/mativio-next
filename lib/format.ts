@@ -1,10 +1,13 @@
-import { HOMES, LOCALITIES, PHOTO_META, STATUS, type Home, type PhotoRef, type Status } from "./data";
+import { ASSETS, HOMES, LOCALITIES, PHOTO_META, STATUS, type Home, type PhotoRef, type Status } from "./data";
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 export const tbc = (v: string | number | null | undefined) => (v == null || v === "" ? "TBC" : String(v));
 export const rentText = (h: Home) => (h.rent == null ? "Price on request" : `${h.fromPrice ? "From " : ""}${inr(h.rent)} / month`);
 export const photoName = (p: PhotoRef) => (typeof p === "string" ? p : p.f);
-export const photoUrl = (n: string) => `/assets/photos/${n}.jpg`;
+/** Supabase-hosted photo (jpg or a smaller webp copy). */
+export const photoUrl = (n: string, ext: "jpg" | "webp" = "jpg") => `${ASSETS}/photos/${n}.${ext}`;
+/** The same photo bundled with the site, used if Supabase can't be reached. */
+export const photoLocal = (n: string) => `/assets/photos/${n}.jpg`;
 export const photosOf = (h: Home) =>
   h.photos.map((p, i) => {
     const o = typeof p === "string" ? { f: p } : p;

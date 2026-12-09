@@ -3,7 +3,8 @@ import Link from "next/link";
 import { CalendarDays, Home as HomeIcon, MapPin } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
 import { PHOTO_CONFIRMED, type Home } from "@/lib/data";
-import { photoName, photoUrl, rentText, tbc } from "@/lib/format";
+import { photoName, rentText, tbc } from "@/lib/format";
+import { Photo } from "@/components/photo";
 
 export function AvailableCard({ home }: { home: Home }) {
   const real = [home.card[0], ...home.photos.map(photoName)].find((n) => PHOTO_CONFIRMED.includes(n));
@@ -11,8 +12,7 @@ export function AvailableCard({ home }: { home: Home }) {
     <article className="grid overflow-hidden rounded-3xl border bg-card shadow-[0_14px_34px_rgba(93,70,35,.10)] md:grid-cols-[1.1fr_1fr]">
       <Link href={`/homes/${home.id}`} aria-label={home.title} className="relative block min-h-[260px] bg-muted md:min-h-[340px]">
         {real ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={photoUrl(real)} alt={home.title} className="absolute inset-0 h-full w-full object-cover" />
+          <Photo name={real} alt={home.title} className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <span className="absolute inset-0 grid place-content-center justify-items-center gap-2 border-b border-dashed p-8 text-center text-muted-foreground md:border-b-0 md:border-e">
             <HomeIcon className="size-10 text-brand" strokeWidth={1.2} />
